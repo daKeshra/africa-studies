@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Africa | Clinical research atlas • Damilare Keshinro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#173538;font:15px/1.5 system-ui}main,header{width:min(94%,1320px);margin:auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid #cad3cc;font: bold 12px monospace;letter-spacing:1px}h1,h2,p{margin:0}h1{font:clamp(36px,5vw,64px)/1.1 Georgia;letter-spacing:-.045em;margin:25px 0 8px}h2{font:25px Georgia;margin-bottom:6px}small,footer,label{color:#506568;font-size:13px}button,select,input{font:inherit;border-radius:7px;border:1px solid #c6d0cd;background:white;color:inherit;padding:8px;min-width:0}button,select{cursor:pointer}button:hover,button.active{background:#cff2db;color:#153739}button:disabled{opacity:.5;cursor:default}nav{justify-content:start;margin:16px 0}form{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:12px 0 20px}label>*{display:block;width:100%;margin-top:4px;font-size:14px;color:#173538}.wide{grid-column:span 2}aside{border-radius:16px;padding:24px;background:#103d40;color:white;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}strong{display:block;color:#b2f0cf;font:42px Georgia}aside p{grid-column:1/-1;border-top:1px solid #477071;padding-top:12px;color:#def4ea}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}section{padding:22px;background:white;min-width:0;border-radius:14px;border:1px solid #dce1dc}.bar{display:grid;grid-template-columns:43% 1fr 75px;align-items:center;width:100%;border:none;text-align:left;font-size:14px;padding:6px 4px;gap:5px;overflow-wrap:anywhere}.bar b{text-align:right}.bar i{height:12px;border-radius:3px;background:#148476}.bar span{line-height:1.25}#global i,#sponsors i{background:#636aac}#global .accent i{background:#148476}.chart{display:flex;align-items:end;overflow:auto;min-height:170px;gap:3px;margin:10px 0}.chart button{flex:1;min-width:35px;font-size:11px;border:none;padding:4px 0}.chart i{display:block;background:#157e70;margin:5px auto;width:80%;border-radius:3px}#countries{max-height:415px;overflow:auto}hr{border:0;border-top:1px solid #ddd;margin:16px 0}table{width:100%;min-width:850px;border-collapse:collapse;font-size:13px}td,th{padding:12px;text-align:left;border-bottom:1px solid #ddd;vertical-align:top}th{background:#eff4ef}td:first-child{width:32%}a{color:#006c61}footer{padding:22px 0 40px}summary{cursor:pointer}#context{margin-top:12px}#info{margin-bottom:8px}.primary{background:#143e41;color:white}#countries .bar:nth-child(even){background-color:#f3f6f3}.legend{font-size:12px;color:#51696b}details{margin-top:10px}
+@media(max-width:980px){form{grid-template-columns:repeat(3,1fr)}aside{grid-template-columns:1fr 1fr}strong{font-size:32px}}@media(max-width:760px){.grid{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}section,aside{padding:15px}.bar{font-size:13px}aside{gap:12px}body{font-size:14px}} 
+.picker{position:relative;min-width:0}.inputbox{display:flex;margin-top:4px}.inputbox input{width:100%;border-radius:7px 0 0 7px;font-size:14px}.inputbox button{border-radius:0 7px 7px 0;background:#e4f4eb;border-left:0;padding:4px 14px}.options{position:absolute;top:100%;left:0;right:0;z-index:5;background:white;border-radius:8px;border:1px solid #afc6bf;box-shadow:0 8px 25px #132c3630;max-height:265px;overflow:auto;font-size:14px;overflow-wrap:anywhere}.options div{padding:8px 12px;cursor:pointer}.options div:hover,.options .focus{background:#cff2db}.options small{display:block;padding:8px 12px}.picked{background:#eaf8ee;border-color:#148476}</style>
+<header><span>DAMILARE KESHINRO &nbsp; / &nbsp; RESEARCH ANALYTICS</span><span id="date"></span></header>
+<main><h1>Clinical research in Africa</h1><p>Explore registered studies across 54 countries, all conditions and all available start years.</p>
+<nav><button class="primary" id="reset">All studies</button><button id="trials">Interventional trials</button><button id="mal">Malaria</button><button id="lic">Low-income countries</button><button id="open">Recruiting</button><small>Shortcuts reset other filters</small></nav>
+<form id="filters">
+<div class="wide picker"><label for="cond">Condition</label><div class="inputbox"><input id="cond" type="search" autocomplete="off" placeholder="Search or choose…" role="combobox" aria-controls="condList" aria-expanded="false" aria-autocomplete="list"><button type="button" aria-label="Browse conditions" id="condToggle">▾</button></div><div hidden role="listbox" aria-label="Condition options" class="options" id="condList"></div></div>
+<label>Country<select id="country"></select></label><label>Study type<select id="type"></select></label><label>Start from<select id="from"></select></label><label>Through<select id="to"></select></label>
+<div class="wide picker"><label for="sponsor">Lead sponsor</label><div class="inputbox"><input id="sponsor" type="search" autocomplete="off" placeholder="Search or choose…" role="combobox" aria-controls="sponsorList" aria-expanded="false" aria-autocomplete="list"><button type="button" aria-label="Browse lead sponsors" id="sponsorToggle">▾</button></div><div hidden role="listbox" aria-label="Lead sponsor options" class="options" id="sponsorList"></div></div>
+<label>Status<select id="status"></select></label><label>Phase<select id="phase"></select></label><label>Lead sponsor class<select id="fund"></select></label><label>Country group<select id="income"><option value="">All countries</option><option value="low">Low income</option><option value="other">Other countries</option></select></label></form>
+<aside id="stats" aria-live="polite"></aside>
+<div class="grid"><section><div class="line"><h2>Country rankings</h2><button id="order">Lowest first</button></div><small>One count per study per country. • indicates low income. Select a bar to filter.</small><div id="countries"></div><small id="pairs"></small></section>
+<section><h2>Study starts</h2><small id="period"></small><div class="chart" id="years"></div><small id="dates"></small><hr><h2>Enrollment per study</h2><div id="enroll"></div><small>Median reported enrollment across all sites worldwide for the selected studies. Country-level participant counts are unavailable.</small></section>
+<section><h2>Study design</h2><div id="types"></div><hr><h2>Phase</h2><div id="phases"></div><small>Combined phases count once in each applicable phase.</small></section>
+<section><h2>Recruitment and study status</h2><div id="statuses"></div><small>Status applies to the whole study. Individual site availability can differ.</small></section>
+<section><h2>Leading conditions</h2><small>Top 10 registry labels. Studies can list multiple conditions.</small><div id="conditions"></div></section>
+<section><h2>Lead sponsors</h2><small>Top 8 organisations by study count</small><div id="sponsors"></div><hr><div id="classes"></div><small>Sponsor class describes the lead organisation. It does not establish who paid for the study.</small></section></div>
+<section><div class="line"><h2>Study records</h2><button class="primary" id="download">Export matching CSV</button></div><p id="info"></p><div style="overflow:auto"><table><thead><tr><th>Study / Registry ID</th><th>Start / Status</th><th>African locations</th><th>Type / Phase</th><th>Lead sponsor</th><th>Enrollment</th></tr></thead><tbody id="list"></tbody></table></div><nav><button id="prev">Previous</button><button id="next">Next</button></nav></section>
+<section id="context"><h2>Global comparison · fixed reference</h2><p id="comparison"></p><div id="global"></div><small id="limits"></small></section>
+<footer>Source · <a href="https://clinicaltrials.gov/data-api/api">ClinicalTrials.gov</a> and <a href="https://api.worldbank.org/v2/country?format=json&per_page=400">World Bank country classifications</a>. Independent analysis of public registry data.
+<details><summary>Definitions, coverage and limitations</summary>Each registry ID counts once in the selected total. A study qualifies when a listed site matches one of 54 African countries. Country grouping applies to matching sites, so a multinational study may appear in both groups. Income reflects the snapshot classification across all years. Geography alone cannot establish equitable access. Condition and sponsor filters use case-insensitive text matches on reported labels. Malaria uses the same condition filter. Year filters exclude undated entries. Start dates can be estimated. Recent years may be incomplete. Global comparisons use separate country-group queries documented in benchmarks.py. This registry does not cover every study worldwide. <a href="https://clinicaltrials.gov/about-site/terms-conditions">Data terms</a>.</details></footer></main>
+<script>
+const [m,rows]=/*DATA*/;const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),nice=s=>s.replaceAll('_',' ').replace('PHASE','PHASE '),low=c=>m.low.includes(c),pct=(a,b)=>b?(100*a/b).toFixed(2)+'%':'—';
+rows.sort((a,b)=>b[3].localeCompare(a[3])||b[0].localeCompare(a[0]));
+const phases=r=>r[6].length?r[6]:['Unreported'],opts=(id,a)=>$(id).innerHTML='<option value="">All</option>'+[...new Set(a)].sort().map(x=>'<option value="'+esc(x)+'">'+esc(nice(x))+'</option>').join('');
+opts('country',m.countries);opts('phase',rows.flatMap(phases));for(let [k,i] of Object.entries({type:4,status:5,fund:8,from:3,to:3}))opts(k,rows.map(r=>r[i]).filter(Boolean));
+$('date').textContent='REGISTRY SNAPSHOT / '+m.date;
+const exact={cond:'',sponsor:''};
+function pick(k,v){
+ exact[k]=v;$(k).value=v;$(k).classList.toggle('picked',!!v);$(k+'List').hidden=true;$(k).setAttribute('aria-expanded','false');$(k).removeAttribute('aria-activedescendant')
+}
+for(const k of Object.keys(exact)){
+ const field=$(k),box=$(k+'List'),btn=$(k+'Toggle'),names=rank(k==='cond'?rows.flatMap(r=>[...new Set(r[11])]):rows.map(r=>r[7])).map(x=>x[0]);
+ let pos=-1,hits,limit;
+ function close(){box.hidden=true;field.setAttribute('aria-expanded','false');field.removeAttribute('aria-activedescendant')}
+ function more(){
+  const batch=hits.slice(limit,limit+60);
+  batch.forEach(name=>{
+   const item=document.createElement('div');item.id=k+'Opt'+limit++;item.setAttribute('role','option');item.setAttribute('aria-selected',String(name===exact[k]));
+   item.textContent=name||('All '+(k=='cond'?'conditions':'lead sponsors'));
+   item.onmousedown=e=>e.preventDefault();item.onclick=()=>{pick(k,name);render()};box.append(item)
+  })
+ }
+ function show(){
+  const q=exact[k]?'':field.value.trim().toLowerCase();
+  hits=['',...names.filter(x=>x.toLowerCase().includes(q))];pos=-1;limit=0;box.replaceChildren();more();
+  if(hits.length===1){const msg=document.createElement('small');msg.textContent='No matching names';box.append(msg)}
+  box.hidden=false;box.scrollTop=0;field.setAttribute('aria-expanded','true');field.removeAttribute('aria-activedescendant')
+ }
+ box.onscroll=()=>{if(box.scrollTop+box.clientHeight>=box.scrollHeight-60&&limit<hits.length)more()};
+ field.oninput=()=>{exact[k]='';field.classList.remove('picked');show()};
+ field.onclick=show;btn.onclick=()=>{field.focus();if(box.hidden)show();else close()};
+ field.onkeydown=e=>{
+  if(e.key==='Escape'&&!box.hidden){e.preventDefault();close();return}
+  if(e.key==='Enter'){e.preventDefault();if(!box.hidden&&pos>=0)box.children[pos].click();else close();return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();if(box.hidden)show();
+  if(pos>=0)box.children[pos].classList.remove('focus');
+  pos=Math.min(hits.length-1,Math.max(0,pos<0?1:pos+(e.key==='ArrowDown'?1:-1)));
+  if(pos>=limit)more();const item=box.children[pos];item.classList.add('focus');field.setAttribute('aria-activedescendant',item.id);item.scrollIntoView({block:'nearest'})
+ };
+ for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{if(!field.closest('.picker').contains(e.target))close()})
+}
+let filtered=[],page=0,asc=false;
+function rank(a){let counts=new Map;for(let x of a)counts.set(x,(counts.get(x)||0)+1);return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
+function bars(id,items,key){
+ let max=Math.max(1,...items.map(x=>x[1]));
+ $(id).innerHTML=items.map(([x,n])=>'<'+(key?'button':'div')+' class="bar '+(x=='Africa'?'accent':'')+'"><span>'+esc(nice(x))+(key=='country'&&low(x)?' •':'')+'</span><i style="width:'+100*n/max+'%"></i><b>'+fmt(n)+'</b></'+(key?'button':'div')+'>').join('')||'<small>No matching data</small>';
+ if(key)Array.from($(id).children).forEach((b,i)=>{if(items[i])b.onclick=()=>{if(key in exact)pick(key,exact[key]===items[i][0]?'':items[i][0]);else $(key).value=$(key).value===items[i][0]?'':items[i][0];render();$('filters').scrollIntoView()}})
+}
+$('comparison').textContent=fmt(rows.length)+' of '+fmt(m.globalN)+' records ('+pct(rows.length,m.globalN)+') listed an African location. These totals always cover the entire registry snapshot.';
+bars('global',Object.entries({...m.regions,Africa:rows.length}).sort((a,b)=>b[1]-a[1]));
+$('limits').textContent='Regional searches overlap and use selected country and territory lists. '+fmt(m.unknown)+' registry records lack a location country and remain in the global denominator.';
+function render(){
+ let f=Object.fromEntries([...$('filters').querySelectorAll('select,input')].map(e=>[e.id,e.value.trim()]));
+ let pool=m.countries.filter(c=>(!f.country||f.country==c)&&(!f.income||low(c)==(f.income=='low')));
+ let set=new Set(pool),cond=f.cond.toLowerCase(),sp=f.sponsor.toLowerCase();
+ filtered=rows.filter(r=>r[2].some(c=>set.has(c))&&(!f.type||r[4]==f.type)&&(!f.status||r[5]==f.status)&&(!f.phase||phases(r).includes(f.phase))&&(!f.fund||r[8]==f.fund)&&(!f.from||r[3]>=f.from)&&(!f.to||r[3]&&r[3]<=f.to)&&(exact.sponsor?r[7]===exact.sponsor:!sp||r[7].toLowerCase().includes(sp))&&(exact.cond?r[11].includes(exact.cond):!cond||r[11].some(c=>c.toLowerCase().includes(cond))));
+ let a=filtered,n=a.length,places=a.flatMap(r=>r[2].filter(c=>set.has(c))),freq=new Map(rank(places)),l=a.filter(r=>r[2].some(c=>set.has(c)&&low(c))).length;
+ $('stats').innerHTML=[[n,'Matching records'],[freq.size,'Countries with studies'],[a.filter(r=>r[4]=='INTERVENTIONAL').length,'Interventional trials'],[a.filter(r=>r[5]=='RECRUITING').length,'Recruiting studies']].map(([v,t])=>'<div><strong>'+fmt(v)+'</strong>'+t+'</div>').join('')+'<p>'+(n?fmt(l)+' records ('+pct(l,n)+') include a matching site in a low-income country. '+fmt(places.length-n)+' extra country entries come from studies spanning multiple selected countries.':'No matches. Try clearing filters or changing the year range.')+'</p>';
+ bars('countries',pool.map(c=>[c,freq.get(c)||0]).sort((a,b)=>(asc?1:-1)*(a[1]-b[1])||a[0].localeCompare(b[0])),'country');$('countries').scrollTop=0;
+ $('pairs').textContent=fmt(places.length)+' study–country pairs across '+pool.length+' selected countries';
+ for(let [id,k,key] of [['types',4,'type'],['statuses',5,'status'],['classes',8,'fund'],['sponsors',7,'sponsor']])bars(id,rank(a.map(r=>r[k])).slice(0,id=='sponsors'?8:100),key);
+ bars('conditions',rank(a.flatMap(r=>[...new Set(r[11])])).slice(0,10),'cond');bars('phases',rank(a.flatMap(phases)),'phase');
+ let y=new Map(rank(a.map(r=>r[3]))),end=+(f.to||Math.max(+f.from,+m.date.slice(0,4))),start=+(f.from||end-14),peak=1,series=[];
+ for(let i=start;i<=end;i++){let v=y.get(String(i))||0;peak=Math.max(peak,v);series.push([i,v])}
+ $('period').textContent=start+'–'+end+' · Select a year to filter. Scroll for longer ranges.';
+ $('years').innerHTML=series.map(([i,v])=>'<button '+(v?'':'disabled')+'>'+fmt(v)+'<i style="height:'+108*v/peak+'px"></i>'+i+'</button>').join('');
+ Array.from($('years').children).forEach((b,i)=>b.onclick=()=>{$('from').value=$('to').value=series[i][0];render()});
+ $('dates').textContent=fmt(n-series.reduce((s,x)=>s+x[1],0))+' outside chart years or undated. Default chart shows 15 years. Totals include all selected years.';
+ $('enroll').innerHTML=['ACTUAL','ESTIMATED'].map(k=>{let v=a.filter(r=>r[10]==k&&r[9]!=null).map(r=>r[9]).sort((a,b)=>a-b),t=v.length;return '<p><b>'+(t?fmt((v[Math.floor(t/2)]+v[Math.floor((t-1)/2)])/2):'—')+'</b> '+k.toLowerCase()+' · '+fmt(t)+' records</p>'}).join('');
+ page=0;table()
+}
+function table(){
+ let v=filtered.slice(page*15,page*15+15);
+ $('info').textContent=v.length?fmt(page*15+1)+'–'+fmt(page*15+v.length)+' of '+fmt(filtered.length)+' · Most recent start years first · All African sites shown':'No matching records';
+ $('list').innerHTML=v.map(r=>'<tr><td><a href="https://clinicaltrials.gov/study/'+r[0]+'" target="_blank" rel="noopener">'+r[0]+'</a><br>'+esc(r[1])+'</td>'+[ [r[3]||'Unknown',nice(r[5])],r[2],[nice(r[4]),...phases(r).map(nice)],[r[7]],[r[9]==null?'—':fmt(r[9]),r[10]] ].map(x=>'<td>'+x.map(esc).join('<br>')+'</td>').join('')+'</tr>').join('');
+ $('prev').disabled=!page;$('next').disabled=(page+1)*15>=filtered.length;$('download').disabled=!v.length
+}
+for(let id of ['prev','next'])$(id).onclick=()=>{page+=id=='prev'?-1:1;table();$('info').scrollIntoView()};
+$('download').onclick=()=>{
+ let cell=x=>{let s=Array.isArray(x)?x.join(' | '):String(x??'');return '"'+(/^[\s]*[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'};
+ let file=new Blob(['\ufeffid,title,african_countries,start_year,type,status,phases,lead_sponsor,sponsor_class,enrollment,basis,conditions\r\n',filtered.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='africa-studies-'+m.date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+let timer;$('filters').onsubmit=e=>e.preventDefault();$('filters').oninput=e=>{clearTimeout(timer);if($('from').value&&$('to').value&&$('from').value>$('to').value)$(e.target.id=='from'?'to':'from').value=e.target.value;timer=setTimeout(render,150)};
+$('order').onclick=()=>{asc=!asc;$('order').textContent=asc?'Highest first':'Lowest first';render()};
+for(let [id,k,v] of [['reset'],['mal','cond','malaria'],['trials','type','INTERVENTIONAL'],['lic','income','low'],['open','status','RECRUITING']])$(id).onclick=()=>{$('filters').reset();pick('cond','');pick('sponsor','');if(k)$(k).value=v;render()};
+render()
+</script></html>
